@@ -11,9 +11,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     
-    <!-- =========================================
-         CSS UNIFICADO
-    ========================================= -->
     <style>
         :root {
             --bg-main: #000000;
@@ -126,7 +123,7 @@
         .nav-btn { padding: 10px 20px; font-size: 0.9rem; }
 
         /* HERO */
-        .hero { padding: 100px 0 80px; text-align: center; position: relative; }
+        .hero { padding: 100px 0 60px; text-align: center; position: relative; min-height: 70vh; display: flex; align-items: center; }
         .hero::before {
             content: '';
             position: absolute;
@@ -137,8 +134,30 @@
         }
         .hero-title { font-size: 2.5rem; margin-bottom: 24px; letter-spacing: -1px; }
         .hero-subtitle { font-size: 1.1rem; max-width: 600px; margin: 0 auto 40px; }
-        .hero-btn { margin-bottom: 20px; width: 100%; max-width: 300px; }
-        .hero-note { font-size: 0.85rem; color: var(--text-muted); }
+        
+        /* Scroll Indicator */
+        .scroll-indicator {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin-top: 40px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            animation: bounce 2s infinite;
+        }
+        
+        .scroll-indicator svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--purple);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
 
         /* SERVICES */
         .section-title { font-size: 2rem; margin-bottom: 40px; text-align: center; letter-spacing: -0.5px; }
@@ -195,10 +214,9 @@
 
         /* RESPONSIVIDADE */
         @media (min-width: 768px) {
-            .hero { padding: 140px 0 100px; }
+            .hero { padding: 140px 0 80px; }
             .hero-title { font-size: 3.5rem; }
             .hero-subtitle { font-size: 1.2rem; }
-            .hero-btn { width: auto; }
             .services-grid { flex-direction: row; flex-wrap: wrap; justify-content: center; }
             .service-card { flex: 1; min-width: 250px; max-width: 350px; }
             .section-title { font-size: 2.5rem; }
@@ -227,6 +245,7 @@
                 </div>
             </a>
             <nav class="nav">
+                <!-- Botão de contato mantido no topo para quem já quer ir direto ao ponto -->
                 <a href="https://wa.me/5543998273234?text=Ol%C3%A1%21%20Vim%20pelo%20Instagram%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20cria%C3%A7%C3%A3o%20de%20um%20site." target="_blank" rel="noopener noreferrer" class="btn btn-outline nav-btn">Contato</a>
             </nav>
         </div>
@@ -239,11 +258,13 @@
                 <h1 class="hero-title">Criação de Sites que dão <span class="highlight">presença</span> ao seu negócio.</h1>
                 <p class="hero-subtitle">Sites e Landing Pages profissionais, modernos e pensados para apresentar sua marca na internet.</p>
                 
-                <a href="https://wa.me/5543998273234?text=Ol%C3%A1%21%20Vim%20pelo%20Instagram%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20cria%C3%A7%C3%A3o%20de%20um%20site." target="_blank" rel="noopener noreferrer" class="btn btn-primary hero-btn">
-                    Conversar pelo WhatsApp
-                </a>
-                
-                <p class="hero-note">Vamos transformar sua ideia em uma página profissional.</p>
+                <!-- Indicador de rolagem em vez do botão -->
+                <div class="scroll-indicator">
+                    <span>Conheça nossas soluções</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
+                    </svg>
+                </div>
             </div>
         </section>
 
@@ -338,6 +359,7 @@
                 <h2 class="cta-title">Seu negócio merece uma página profissional.</h2>
                 <p class="cta-text">Conte um pouco sobre o seu projeto e vamos conversar sobre como podemos criar sua página.</p>
                 
+                <!-- Botão principal mantido no final -->
                 <a href="https://wa.me/5543998273234?text=Ol%C3%A1%21%20Vim%20pelo%20Instagram%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20cria%C3%A7%C3%A3o%20de%20um%20site." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-large">
                     Conversar pelo WhatsApp
                 </a>
@@ -358,12 +380,9 @@
         </div>
     </footer>
 
-    <!-- =========================================
-         JAVASCRIPT UNIFICADO
-    ========================================= -->
+    <!-- JAVASCRIPT -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // Configuração do Intersection Observer para animações sutis
             const revealElements = document.querySelectorAll('.reveal');
 
             const revealOptions = {
@@ -386,7 +405,6 @@
                 revealOnScroll.observe(el);
             });
             
-            // Ativa a animação do Hero imediatamente ao carregar
             setTimeout(() => {
                 const heroContent = document.querySelector('.hero-content');
                 if(heroContent) {
