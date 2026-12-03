@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Criação de sites e landing pages profissionais. Transforme sua ideia em uma presença digital de alto impacto com a Tony's Studios.">
+    <title>Tony's Studios | Criação de Sites e Landing Pages</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- =========================================
+         CSS UNIFICADO
+    ========================================= -->
+    <style>
+        :root {
+            --bg-main: #000000;
+            --bg-card: #0a0a0a;
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            --purple: #6F00FF;
+            --purple-light: #8a2be2;
+            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 { font-weight: 700; line-height: 1.2; }
+        p { font-weight: 400; color: var(--text-muted); }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-padding { padding: 80px 0; }
+        .highlight { color: var(--purple); }
+        .left-align { text-align: left; }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--purple);
+            color: var(--text-main);
+            box-shadow: 0 4px 15px rgba(111, 0, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--purple-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(111, 0, 255, 0.5);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--purple);
+            background-color: rgba(111, 0, 255, 0.1);
+        }
+
+        .btn-large { padding: 18px 40px; font-size: 1.1rem; }
+
+        /* HEADER */
+        .header {
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            position: sticky;
+            top: 0;
+            background-color: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo { display: flex; align-items: center; gap: 12px; }
+        .logo-icon { position: relative; width: 40px; height: 40px; display: flex; justify-content: center; align-items: center; font-weight: 700; font-size: 1.5rem; }
+        .logo-t { color: #fff; z-index: 2; }
+        .logo-s { color: #fff; position: absolute; right: 0; bottom: 0; z-index: 1; opacity: 0.8; }
+        .logo-spark { color: var(--purple); position: absolute; top: 0; right: 0; font-size: 0.8rem; }
+        .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+        .logo-title { font-weight: 700; letter-spacing: 2px; font-size: 1.1rem; }
+        .logo-subtitle { font-size: 0.6rem; color: var(--purple); letter-spacing: 3px; font-weight: 600; }
+        .nav-btn { padding: 10px 20px; font-size: 0.9rem; }
+
+        /* HERO */
+        .hero { padding: 100px 0 80px; text-align: center; position: relative; }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50px; left: 50%; transform: translateX(-50%);
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(111, 0, 255, 0.15) 0%, rgba(0,0,0,0) 70%);
+            z-index: -1; pointer-events: none;
+        }
+        .hero-title { font-size: 2.5rem; margin-bottom: 24px; letter-spacing: -1px; }
+        .hero-subtitle { font-size: 1.1rem; max-width: 600px; margin: 0 auto 40px; }
+        .hero-btn { margin-bottom: 20px; width: 100%; max-width: 300px; }
+        .hero-note { font-size: 0.85rem; color: var(--text-muted); }
+
+        /* SERVICES */
+        .section-title { font-size: 2rem; margin-bottom: 40px; text-align: center; letter-spacing: -0.5px; }
+        .services-grid { display: flex; flex-direction: column; gap: 24px; }
+        .service-card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 32px 24px;
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+        .service-card:hover { border-color: rgba(111, 0, 255, 0.4); transform: translateY(-5px); }
+        .card-icon {
+            width: 48px; height: 48px; margin-bottom: 20px;
+            display: flex; align-items: center; justify-content: center;
+            background-color: rgba(111, 0, 255, 0.1); border-radius: 8px;
+        }
+        .card-icon svg { width: 24px; height: 24px; }
+        .service-card h3 { font-size: 1.3rem; margin-bottom: 12px; }
+        .service-card p { font-size: 0.95rem; }
+
+        /* BENEFITS */
+        .benefits { background-color: #030303; }
+        .benefits-content { max-width: 600px; margin: 0 auto; }
+        .benefits-list { display: flex; flex-direction: column; gap: 24px; }
+        .benefits-list li { display: flex; gap: 16px; align-items: flex-start; }
+        .check-icon {
+            display: flex; align-items: center; justify-content: center;
+            width: 24px; height: 24px; background-color: var(--purple); color: white;
+            border-radius: 50%; font-size: 0.8rem; font-weight: bold; flex-shrink: 0; margin-top: 4px;
+        }
+        .benefits-list strong { display: block; font-size: 1.1rem; margin-bottom: 4px; color: var(--text-main); }
+        .benefits-list p { font-size: 0.95rem; }
+
+        /* ABOUT */
+        .about { text-align: center; }
+        .about-text { font-size: 1.2rem; max-width: 700px; margin: 0 auto; color: var(--text-main); font-weight: 300; line-height: 1.5; }
+
+        /* FINAL CTA */
+        .final-cta { text-align: center; background: linear-gradient(180deg, #000000 0%, #0a001a 100%); border-top: 1px solid rgba(111, 0, 255, 0.1); }
+        .cta-title { font-size: 2rem; margin-bottom: 16px; }
+        .cta-text { font-size: 1.1rem; max-width: 600px; margin: 0 auto 40px; }
+
+        /* FOOTER */
+        .footer { padding: 40px 0; border-top: 1px solid rgba(255, 255, 255, 0.05); font-size: 0.9rem; }
+        .footer-content { display: flex; flex-direction: column; gap: 20px; text-align: center; }
+        .footer-brand strong { color: var(--text-main); font-size: 1.1rem; letter-spacing: 1px; }
+        .footer-brand p { font-size: 0.85rem; margin-top: 4px; }
+        .footer-copy p { font-size: 0.8rem; color: #666; }
+
+        /* ANIMAÇÕES */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* RESPONSIVIDADE */
+        @media (min-width: 768px) {
+            .hero { padding: 140px 0 100px; }
+            .hero-title { font-size: 3.5rem; }
+            .hero-subtitle { font-size: 1.2rem; }
+            .hero-btn { width: auto; }
+            .services-grid { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+            .service-card { flex: 1; min-width: 250px; max-width: 350px; }
+            .section-title { font-size: 2.5rem; }
+            .left-align { text-align: center; }
+            .benefits-list { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+            .benefits-content { max-width: 800px; }
+            .cta-title { font-size: 2.5rem; }
+            .footer-content { flex-direction: row; justify-content: space-between; text-align: left; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="#" class="logo" aria-label="Tony's Studios - Página Inicial">
+                <div class="logo-icon">
+                    <span class="logo-t">T</span>
+                    <span class="logo-s">S</span>
+                    <span class="logo-spark">✦</span>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">TONNY'S</span>
+                    <span class="logo-subtitle">STUDIOS</span>
+                </div>
+            </a>
+            <nav class="nav">
+                <a href="https://wa.me/5543998273234?text=Ol%C3%A1%21%20Vim%20pelo%20Instagram%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20cria%C3%A7%C3%A3o%20de%20um%20site." target="_blank" rel="noopener noreferrer" class="btn btn-outline nav-btn">Contato</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <div class="container hero-content reveal">
+                <h1 class="hero-title">Criação de Sites que dão <span class="highlight">presença</span> ao seu negócio.</h1>
+                <p class="hero-subtitle">Sites e Landing Pages profissionais, modernos e pensados para apresentar sua marca na internet.</p>
+                
+                <a href="https://wa.me/5543998273234?text=Ol%C3%A1%21%20Vim%20pelo%20Instagram%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20cria%C3%A7%C3%A3o%20de%20um%20site." target="_blank" rel="noopener noreferrer" class="btn btn-primary hero-btn">
+                    Conversar pelo WhatsApp
+                </a>
+                
+                <p class="hero-note">Vamos transformar sua ideia em uma página profissional.</p>
+            </div>
+        </section>
+
+        <!-- SERVICES SECTION -->
+        <section class="services section-padding" id="servicos">
+            <div class="container">
+                <h2 class="section-title reveal">Soluções para o seu negócio</h2>
+                
+                <div class="services-grid">
+                    <!-- Card 1 -->
+                    <article class="service-card reveal">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#7A00FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                        </div>
+                        <h3>Sites Institucionais</h3>
+                        <p>Páginas profissionais para apresentar sua empresa, serviços e informações.</p>
+                    </article>
+
+                    <!-- Card 2 -->
+                    <article class="service-card reveal">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#7A00FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                        </div>
+                        <h3>Landing Pages</h3>
+                        <p>Páginas focadas em apresentar uma oferta ou serviço de forma objetiva.</p>
+                    </article>
+
+                    <!-- Card 3 -->
+                    <article class="service-card reveal">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#7A00FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+                        </div>
+                        <h3>Páginas Personalizadas</h3>
+                        <p>Projetos desenvolvidos de acordo com a necessidade e identidade do negócio.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- BENEFITS SECTION -->
+        <section class="benefits section-padding" id="beneficios">
+            <div class="container">
+                <div class="benefits-content reveal">
+                    <h2 class="section-title left-align">Por que ter um site?</h2>
+                    <ul class="benefits-list">
+                        <li>
+                            <span class="check-icon">✓</span>
+                            <div>
+                                <strong>Mais profissionalismo</strong>
+                                <p>Transmita credibilidade e confiança para seus clientes.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="check-icon">✓</span>
+                            <div>
+                                <strong>Presença digital</strong>
+                                <p>Esteja disponível para o seu público 24 horas por dia.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="check-icon">✓</span>
+                            <div>
+                                <strong>Facilidade de apresentação</strong>
+                                <p>Mostre seus serviços e produtos de forma organizada e clara.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="check-icon">✓</span>
+                            <div>
+                                <strong>Seu espaço na internet</strong>
+                                <p>Um endereço próprio para consolidar a marca do seu negócio.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section class="about section-padding">
+            <div class="container about-content reveal">
+                <h2 class="section-title">Tony’s Studios</h2>
+                <p class="about-text">
+                    Criamos páginas modernas para transformar ideias e negócios em uma presença digital profissional.
+                </p>
+            </div>
+        </section>
+
+        <!-- FINAL CTA SECTION -->
+        <section class="final-cta section-padding">
+            <div class="container reveal">
+                <h2 class="cta-title">Seu negócio merece uma página profissional.</h2>
+                <p class="cta-text">Conte um pouco sobre o seu projeto e vamos conversar sobre como podemos criar sua página.</p>
+                
+                <a href="https://wa.me/5543998273234?text=Ol%C3%A1%21%20Vim%20pelo%20Instagram%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20cria%C3%A7%C3%A3o%20de%20um%20site." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-large">
+                    Conversar pelo WhatsApp
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <strong>Tony’s Studios</strong>
+                <p>Criação de Sites e Landing Pages</p>
+            </div>
+            <div class="footer-copy">
+                <p>&copy; 2026 Tony’s Studios. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================
+         JAVASCRIPT UNIFICADO
+    ========================================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Configuração do Intersection Observer para animações sutis
+            const revealElements = document.querySelectorAll('.reveal');
+
+            const revealOptions = {
+                threshold: 0.15, 
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) {
+                        return;
+                    } else {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, revealOptions);
+
+            revealElements.forEach(el => {
+                revealOnScroll.observe(el);
+            });
+            
+            // Ativa a animação do Hero imediatamente ao carregar
+            setTimeout(() => {
+                const heroContent = document.querySelector('.hero-content');
+                if(heroContent) {
+                    heroContent.classList.add('active');
+                }
+            }, 100);
+        });
+    </script>
+</body>
+</html>
